@@ -1,11 +1,9 @@
 import { defineApp } from "kitshn";
 
-// kitshn 2 (https://kit.yarden-zamir.com): a Compose app on a machine labelled "docker". Cloudflare Access
-// lets in only the Owner circle, so the app needs no login of its own.
+// kitshn v3: a Compose app on a machine labelled "docker". The card is in the Owner room, so Cloudflare Access
+// lets in only the owner, and the app needs no login of its own.
 export default defineApp({
-  compose: { runsOn: ["docker"] },
-  deploy: [
-    { on: "push", branch: "main", name: "prod", address: "dozzle.yarden-zamir.com", startsIn: "Owner" },
-    { on: "pull_request", name: "pr-{pr}", ephemeral: true, startsIn: "Owner" },
-  ],
+  compose: { file: "compose.yml", hostname: "dozzle.yarden-zamir.com", runsOn: ["docker"] },
+  room: "Owner",
+  previews: { hostname: "dozzle-pr-{pr}.yarden-zamir.com" },
 });
